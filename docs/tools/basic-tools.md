@@ -1,5 +1,5 @@
 ---
-description: Quick reference for VPN and networking basics, jq, tmux and Vim.
+description: Quick reference for VPN and networking basics, jq, netcat, proxychains, tmux and Vim.
 icon: terminal
 ---
 
@@ -23,6 +23,38 @@ icon: terminal
 | --- | --- |
 | `jq . file.json` | Pretty-print a JSON file |
 | `curl https://<TARGET>/ \| jq .` | Pretty-print a JSON response |
+{% endtab %}
+
+{% tab title="netcat" %}
+| Command | Description |
+| --- | --- |
+| `nc -lnvp <PORT>` | Listener (`-l` listen, `-n` no DNS, `-v` verbose, `-p` port) |
+| `nc -nv <TARGET> <PORT>` | Connect to a port / banner grab |
+
+{% hint style="info" %}
+`socat` is a more capable alternative, for example to get a full TTY in one step.
+{% endhint %}
+{% endtab %}
+
+{% tab title="proxychains" %}
+Routes the traffic of a command-line tool through a proxy, for example Burp.
+
+{% code title="/etc/proxychains.conf (or /etc/proxychains4.conf)" %}
+```ini
+[ProxyList]
+# comment out the default entry
+# socks4 127.0.0.1 9050
+http 127.0.0.1 8080
+```
+{% endcode %}
+
+| Command | Description |
+| --- | --- |
+| `proxychains -q curl http://<TARGET>:<PORT>` | Run a tool through the proxy (`-q` hides connection messages) |
+
+{% hint style="info" %}
+The requests show up in the Burp history. Metasploit can do the same natively with [`set PROXIES`](metasploit.md).
+{% endhint %}
 {% endtab %}
 {% endtabs %}
 
