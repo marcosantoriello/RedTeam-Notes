@@ -1,0 +1,11 @@
+version: 1
+site:
+  title: RedTeam Notes
+  structure:
+    - type: space
+      key: main
+      title: RedTeam Notes
+      path: /
+      default: true
+      content:
+        directory: ./
