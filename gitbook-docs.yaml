@@ -3,15 +3,9 @@ site:
   title: RedTeam Notes
   structure:
     - type: space
-      key: main
-      title: RedTeam Notes
-      path: undefined
-      default: true
-      content:
-        directory: ./
-    - type: space
       key: space-1
-      title: Docs
+      title: RedTeam Notes
       path: docs
+      default: true
       content:
         directory: ./docs
