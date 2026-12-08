@@ -5,84 +5,92 @@ icon: terminal
 
 # Basic tools
 
-## VPN and networking
+## General
 
-```bash
-sudo openvpn user.ovpn      # connect to the VPN
-ip a                        # show our IP addresses (or: ifconfig)
-ip -4 a show tun0           # IPv4 address of tun0
-netstat -rn                 # routing table: networks reachable via the VPN
+{% tabs %}
+{% tab title="VPN & Network" %}
+| Command | Description |
+| --- | --- |
+| `sudo openvpn user.ovpn` | Connect to the VPN |
+| `ip a` or `ifconfig` | Show our IP addresses |
+| `ip -4 a show tun0` | IPv4 address of `tun0` |
+| `netstat -rn` | Routing table: networks reachable via the VPN |
+| `echo "<TARGET_IP> <HOSTNAME>" \| sudo tee -a /etc/hosts` | Add an entry to `/etc/hosts` |
+{% endtab %}
 
-# append a new IP / hostname entry to /etc/hosts
-echo "<TARGET_IP> <HOSTNAME>" | sudo tee -a /etc/hosts
-```
-
-## JSON output
-
-```bash
-jq . file.json                    # pretty-print a JSON file
-curl https://<TARGET>/ | jq .     # pretty-print a JSON response
-```
+{% tab title="JSON" %}
+| Command | Description |
+| --- | --- |
+| `jq . file.json` | Pretty-print a JSON file |
+| `curl https://<TARGET>/ \| jq .` | Pretty-print a JSON response |
+{% endtab %}
+{% endtabs %}
 
 ## tmux
 
-Start a session with `tmux`. The default prefix is `Ctrl+b`: press it, release, then press the key.
+Default prefix: `Ctrl+b`. Press it, release, then press the key.
 
-### Windows and panes
-
-| Keys | Action |
+{% tabs %}
+{% tab title="Windows" %}
+| Command | Description |
 | --- | --- |
+| `tmux` | Start tmux |
 | `prefix` `c` | New window |
 | `prefix` `1` | Switch to window 1 |
-| `prefix` `%` | Split pane into left and right |
-| `prefix` `"` | Split pane into top and bottom |
+| `prefix` `:` | Open the command prompt |
+{% endtab %}
+
+{% tab title="Panes" %}
+| Command | Description |
+| --- | --- |
+| `prefix` `%` | Split into left and right |
+| `prefix` `"` | Split into top and bottom |
 | `prefix` `→` | Move to the pane on the right |
 | `prefix` `q` | Show pane numbers |
 | `prefix` `x` | Close the current pane (confirm with `y`) |
-| `prefix` `:` | Open the command prompt |
+{% endtab %}
 
-### Copy and paste
-
-| Keys | Action |
+{% tab title="Copy" %}
+| Command | Description |
 | --- | --- |
 | `prefix` `[` | Enter copy mode |
-| `Ctrl+Space` | Start the selection (in copy mode) |
+| `Ctrl+Space` | Start the selection |
 | `Alt+w` | Copy the selection and leave copy mode |
 | `prefix` `]` | Paste inside tmux |
 | `Shift` + mouse selection, then `Ctrl+Shift+c` | Copy to the system clipboard (Linux terminals) |
 
 {% hint style="info" %}
-The selection keys above are for the emacs-style copy mode. With `mode-keys vi`, use `Space` to start the selection and `Enter` to copy.
+These selection keys are for the emacs-style copy mode. With `mode-keys vi`, use `Space` to start the selection and `Enter` to copy.
 {% endhint %}
+{% endtab %}
 
-### Configuration
-
+{% tab title="Config" %}
 {% code title="~/.tmux.conf" %}
 ```bash
 set -g status-style bg=yellow,fg=black
 set -g mouse on     # can also be typed in the command prompt
 ```
 {% endcode %}
+{% endtab %}
+{% endtabs %}
 
 ## Vim
 
-Open a file with `vim <FILE>`.
-
-### Modes, saving and quitting
-
-| Keys | Action |
+{% tabs %}
+{% tab title="Main" %}
+| Command | Description |
 | --- | --- |
+| `vim <FILE>` | Open a file |
 | `i` | Enter insert mode |
 | `Esc` | Back to normal mode |
-| `Shift+v` | Visual line mode (extend with `j` / `k`) |
 | `:w` | Save |
 | `:q` | Quit |
 | `:q!` | Quit without saving |
 | `:wq` | Save and quit |
+{% endtab %}
 
-### Editing and moving
-
-| Keys | Action |
+{% tab title="Edit" %}
+| Command | Description |
 | --- | --- |
 | `x` | Cut a character |
 | `dw` | Cut a word |
@@ -92,10 +100,16 @@ Open a file with `vim <FILE>`.
 | `p` | Paste |
 | `u` | Undo |
 | `Ctrl+r` | Redo |
+{% endtab %}
+
+{% tab title="Navigate" %}
+| Command | Description |
+| --- | --- |
 | `:1` | Go to line 1 |
+| `Shift+v` | Visual line mode (extend with `j` / `k`) |
+{% endtab %}
 
-### Configuration
-
+{% tab title="Config" %}
 {% code title="~/.vimrc" %}
 ```vim
 set mouse=a
@@ -108,3 +122,5 @@ syntax on
 filetype on
 ```
 {% endcode %}
+{% endtab %}
+{% endtabs %}
