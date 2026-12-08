@@ -1,11 +1,17 @@
-version: 1
+$schema: https://api.gitbook.com/gitbook-docs.yaml
 site:
   title: RedTeam Notes
   structure:
     - type: space
       key: main
       title: RedTeam Notes
-      path: /
+      path: undefined
       default: true
       content:
         directory: ./
+    - type: space
+      key: space-1
+      title: Docs
+      path: docs
+      content:
+        directory: ./docs
